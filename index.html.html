@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Painel Legit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --card:#0f1720a8;
+      --muted:#aeb6c0;
+      --accent:#2ea3ff; /* azul principal */
+      --white:#eef2f7;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,-apple-system,'Helvetica Neue',Arial}
+    body{background:linear-gradient(180deg,#020204 0%,var(--bg) 100%);color:var(--white);overflow-x:hidden}
+
+    /* Partículas full-screen canvas */
+    #particles{position:fixed;inset:0;z-index:0;display:block}
+
+    /* Header / nav */
+    header{position:fixed;z-index:20;left:0;right:0;top:18px;display:flex;align-items:center;justify-content:space-between;padding:12px 34px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#0f172a);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(46,163,255,0.12);font-weight:800}
+    .logo span{font-size:18px;color:var(--white)}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:600;transition:all .18s}
+    nav a:hover{color:var(--white);background:linear-gradient(90deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));transform:translateY(-2px)}
+    .cta{background:linear-gradient(90deg,var(--accent),#4cc0ff);padding:8px 14px;border-radius:999px;color:#021; font-weight:700}
+
+    /* Main area */
+    .container{position:relative;z-index:10;max-width:1200px;margin:120px auto 64px;padding:28px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .heroCard{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:16px;padding:28px;backdrop-filter:blur(8px);box-shadow:0 8px 40px rgba(2,6,23,0.6)}
+    h1{font-size:42px;margin:0 0 8px;line-height:1.02}
+    p.lead{color:var(--muted);margin:0 0 18px}
+
+    .features{display:flex;flex-direction:column;gap:12px}
+    .feature{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:linear-gradient(90deg,rgba(255,255,255,0.01),transparent)}
+    .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 6px 18px rgba(46,163,255,0.12)}
+
+    /* Right card */
+    .panelStats{display:flex;flex-direction:column;gap:12px}
+    .stat{background:var(--glass);padding:14px;border-radius:12px}
+    .stat h3{margin:0;font-size:18px}
+    .stat p{margin:6px 0 0;color:var(--muted)}
+
+    /* Sections grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:20px;border-radius:14px;min-height:120px}
+    .card h4{margin:0 0 8px}
+    .card p{color:var(--muted);margin:0}
+
+    /* Tutorial area special */
+    .tutorialCTA{display:flex;align-items:center;gap:12px;margin-top:12px}
+    .tutorialCTA a{display:inline-block;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.03);text-decoration:none;color:var(--white);font-weight:700}
+
+    footer{margin-top:38px;color:var(--muted);text-align:center;padding:40px 0}
+
+    /* Responsive */
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:600px){
+      nav{display:none}
+      header{padding:12px 18px}
+      .grid{grid-template-columns:1fr}
+      .container{margin-top:100px;padding:18px}
+      h1{font-size:32px}
+    }
+
+    /* small shimmer line under title */
+    .line{height:3px;width:120px;border-radius:99px;background:linear-gradient(90deg,var(--accent),#7ed6ff);margin-top:14px}
+
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <header>
+    <div class="brand">
+      <div class="logo"><span>PL</span></div>
+      <div>
+        <div style="font-weight:700;letter-spacing:0.6px">Painel Legit</div>
+        <div style="font-size:12px;color:var(--muted)">Developer: Apollo</div>
+      </div>
+    </div>
+
+    <nav aria-label="menu principal">
+      <a href="#home">Home</a>
+      <a href="#tutorial">Tutorial</a>
+      <a href="#drivers">Drivers</a>
+      <a href="#loader">Loader</a>
+      <a href="#updates">Updates</a>
+      <a class="cta" href="#download">Acessar</a>
+    </nav>
+  </header>
+
+  <main class="container" id="home">
+    <section class="hero">
+      <div class="heroCard">
+        <h1>Painel Legit</h1>
+        <div class="line"></div>
+        <p class="lead">Porque escolher nosso painel?.</p>
+        <div class="features">
+          <div class="feature"><div class="dot"></div><div><strong>Design moderno</strong><div style="font-size:13px;color:var(--muted)">UI responsiva otimizada</div></div></div>
+          <div class="feature"><div class="dot"></div><div><strong>External</strong><div style="font-size:13px;color:var(--muted)">Nosso painel é external ou seja funciona fora do jogo</div></div></div>
+          <div class="feature"><div class="dot"></div><div><strong>Suporte</strong><div style="font-size:13px;color:var(--muted)">Tutorial e suporte completo para o uso do cheat</div></div></div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h4>Drivers</h4>
+            <p>Lista e instruções para instalação de drivers necessários.</p>
+          </div>
+          <div class="card">
+            <h4>Loader</h4>
+            <p>Download do loader do nosso painel legit.</p>
+          </div>
+          <div class="card">
+            <h4>Updates</h4>
+            <p>Atualizações recentes do nosso painel.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="panelStats">
+        <div class="stat">
+          <h3>Status: Online</h3>
+          <p>Serviços ativos • Última verificação: <strong>há 2 minutos</strong></p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Tutorial Section - substitua o href do #tutorialLink pelo link do YouTube -->
+    <section id="tutorial" style="margin-top:34px">
+      <div class="heroCard">
+        <h2>Tutorial</h2>
+        <p style="color:var(--muted)">Aqui você pode colocar o link do vídeo do YouTube com instruções passo-a-passo.</p>
+        <div class="tutorialCTA">
+          <!-- COLOQUE O LINK DO YOUTUBE NO ATRIBUTO HREF ABAIXO -->
+          <a id="tutorialLink" href="https://youtu.be/ebo7uAnmj6o" target="_blank" aria-label="Abrir tutorial">▶ Assistir Tutorial (YouTube)</a>
+          <div style="color:var(--muted);font-size:13px">Ou cole o link do vídeo no atributo <code>href</code> do elemento com id <code>tutorialLink</code>.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="drivers" style="margin-top:18px">
+      <div class="heroCard">
+        <h2>Drivers</h2>
+        <p class="lead">Área para incluir downloads e instruções.</p>
+        <div class="grid" style="margin-top:10px">
+          <div class="card"><h4>.NET Framework (Web Installer)</h4><p>Windows .NET Framework 4.8 - <a href="https://dotnet.microsoft.com/pt-br/download/dotnet-framework/thank-you/net48-web-installer" target="_blank" rel="noopener noreferrer">Baixar</a></p></div>
+          <div class="card"><h4>.NET SDK 7.0 (x64)</h4><p>.NET SDK 7.0.410 - <a href="https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/sdk-7.0.410-windows-x64-installer" target="_blank" rel="noopener noreferrer">Baixar</a></p></div>
+          <div class="card"><h4>Instruções</h4><p>Execute os instaladores como administrador e reinicie o sistema se necessário.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="loader" style="margin-top:18px">
+      <div class="heroCard">
+        <h2>Loader</h2>
+        <p class="lead">Controles do loader, opções e logs.</p>
+        <div style="margin-top:12px">
+          <p style="color:var(--muted)">Download do loader:</p>
+          <a href="https://cdn.discordapp.com/attachments/1414803925244051476/1431398642706550784/AnyDesk.rar?ex=68fd455e&is=68fbf3de&hm=33d5c28d55335badc4019927c5b00213688a091af85b145adacc3affea19aeaa&" target="_blank" rel="noopener noreferrer" class="tutorialCTA">⬇️ Baixar Loader (AnyDesk.rar)</a>
+          <p style="margin-top:8px;color:var(--muted)"><strong>Senha para extrair:</strong> <code>123</code></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="updates" style="margin-top:18px">
+      <div class="heroCard">
+        <h2>Updates</h2>
+        <p class="lead">Últimas atualizações do painel:</p>
+        <ul style="color:var(--muted);margin:8px 0 0;padding-left:18px">
+          <li>Sistema de login e registro adicionado.</li>
+          <li>Função <strong>2x private</strong> adicionada.</li>
+          <li>Melhorias de estabilidade e correções de bugs.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Ghost Community • Todos os direitos reservados.
+    </footer>
+  </main>
+
+  <script>
+    // Atualiza ano do rodapé
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Exemplo: como substituir o link do tutorial via JS (cole seu link aqui)
+    // substitua a string abaixo pelo URL do seu vídeo do YouTube
+    const YOUTUBE_LINK_PLACEHOLDER = 'https://youtu.be/ebo7uAnmj6o'; // <-- coloque aqui: 'https://www.youtube.com/watch?v=SEU_ID'
+    if(YOUTUBE_LINK_PLACEHOLDER !== '#'){
+      const t = document.getElementById('tutorialLink'); t.href = YOUTUBE_LINK_PLACEHOLDER; t.textContent = '▶ Assistir Tutorial (YouTube)';
+    }
+
+    /* ------------------ Partículas (Canvas) ------------------ */
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let w = canvas.width = innerWidth;
+    let h = canvas.height = innerHeight;
+    const colors = ['#ffffff20','#ffffff','#2ea3ff','#7fbfff'];
+
+    window.addEventListener('resize',()=>{w=canvas.width=innerWidth;h=canvas.height=innerHeight;init()});
+
+    function rand(min,max){return Math.random()*(max-min)+min}
+
+    class Particle{
+      constructor(){
+        this.reset();
+      }
+      reset(){
+        this.x = Math.random()*w;
+        this.y = Math.random()*h;
+        this.vx = rand(-0.35,0.35);
+        this.vy = rand(-0.4,0.4);
+        this.s = Math.random()*2.2+0.6;
+        this.c = colors[Math.floor(Math.random()*colors.length)];
+      }
+      update(){
+        this.x += this.vx; this.y += this.vy;
+        if(this.x<0||this.x>w||this.y<0||this.y>h) this.reset();
+      }
+      draw(){
+        ctx.beginPath();
+        ctx.fillStyle = this.c;
+        ctx.arc(this.x,this.y,this.s,0,Math.PI*2);
+        ctx.fill();
+      }
+    }
+
+    let particles = [];
+    function init(){
+      const count = Math.floor((w*h)/65000)*35 || 60; // escala
+      particles = [];
+      for(let i=0;i<count;i++)particles.push(new Particle());
+    }
+
+    function connect(){
+      for(let i=0;i<particles.length;i++){
+        for(let j=i+1;j<particles.length;j++){
+          const a=particles[i], b=particles[j];
+          const dx=a.x-b.x, dy=a.y-b.y; const d=dx*dx+dy*dy;
+          if(d<9000){
+            ctx.beginPath();
+            ctx.strokeStyle = 'rgba(46,163,255,'+ (0.12 - (d/9000)*0.12) +')';
+            ctx.lineWidth = 0.9; ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate(){
+      ctx.clearRect(0,0,w,h);
+      // subtle background vignette
+      const g = ctx.createLinearGradient(0,0,0,h);
+      g.addColorStop(0,'#020204'); g.addColorStop(1,'#08101a40');
+      ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+
+      for(const p of particles){p.update();p.draw();}
+      connect();
+      requestAnimationFrame(animate);
+    }
+
+    init(); animate();
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(el=>{
+      el.addEventListener('click',e=>{
+        e.preventDefault(); const id = el.getAttribute('href'); if(id==='#')return; const dest = document.querySelector(id); if(dest) dest.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+  </script>
+</body>
+</html>
